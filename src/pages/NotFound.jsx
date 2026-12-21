@@ -1,51 +1,37 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import Button from 'components/ui/Button';
-import Icon from 'components/AppIcon';
+import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 
-const NotFound = () => {
-  const navigate = useNavigate();
-
-  const handleGoHome = () => {
-    navigate('/');
-  };
-
+export default function NotFound() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4">
-      <div className="text-center max-w-md">
-        <div className="flex justify-center mb-6">
-          <div className="relative">
-            <h1 className="text-9xl font-bold text-primary opacity-20">404</h1>
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] flex flex-col">
+      <Navbar />
+      <main className="flex-1 flex items-center justify-center px-6 py-24">
+        <div className="max-w-md w-full border border-[var(--border)] bg-[var(--bg-elevated)] p-8 space-y-4">
+          <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em]" style={{ color: 'var(--accent)' }}>
+            ERROR 404
+          </div>
+          <h1 className="font-display text-3xl font-bold tracking-tight">
+            Page not found.
+          </h1>
+          <p className="text-sm text-[var(--fg-secondary)] leading-relaxed">
+            The route you requested doesn&apos;t exist on srey.me.
+          </p>
+          <div className="pt-2">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 px-4 py-2.5 font-mono-tech text-xs uppercase tracking-[0.06em] text-white"
+              style={{ backgroundColor: 'var(--accent)' }}
+            >
+              <ArrowLeft size={13} />
+              Back Home
+            </Link>
           </div>
         </div>
-
-        <h2 className="text-2xl font-medium text-onBackground mb-2">Page Not Found</h2>
-        <p className="text-onBackground/70 mb-8">
-          The page you're looking for doesn't exist. Let's get you back!
-        </p>
-
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button
-            variant="primary"
-            icon={<Icon name="ArrowLeft" />}
-            iconPosition="left"
-            onClick={() => window.history?.back()}
-          >
-            Go Back
-          </Button>
-
-          <Button
-            variant="outline"
-            icon={<Icon name="Home" />}
-            iconPosition="left"
-            onClick={handleGoHome}
-          >
-            Back to Home
-          </Button>
-        </div>
-      </div>
+      </main>
+      <Footer />
     </div>
   );
-};
-
-export default NotFound;
+}

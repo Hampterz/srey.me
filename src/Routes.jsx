@@ -1,120 +1,47 @@
-import React from "react";
-import { motion, AnimatePresence } from 'framer-motion';
-import { BrowserRouter, Routes as RouterRoutes, Route, useLocation } from 'react-router-dom';
-import ErrorBoundary from './components/ErrorBoundary';
+import React from 'react';
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes as RouterRoutes,
+} from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
-import NotFound from "pages/NotFound";
-import HomepageTechnicalPortfolioShowcase from './pages/homepage-technical-portfolio-showcase';
-import ProjectDeepDive from './pages/project-deep-dive-raspberry-pi-nas-case-study';
-import TechnicalKnowledgeHub from './pages/technical-knowledge-hub';
-import InteractiveSkillsMatrix from './pages/interactive-skills-matrix';
-import AdminProjectManagementDashboard from './pages/admin-project-management-dashboard';
-import SecretAdminProjectEditor from './pages/secret-admin-project-editor';
-
-const pageTransition = {
-  initial: { opacity: 0, x: 20 },
-  animate: { opacity: 1, x: 0 },
-  exit: { opacity: 0, x: -20 }
-};
-
-const PageWrapper = ({ children }) => {
-  return (
-    <motion.div
-      initial={pageTransition?.initial}
-      animate={pageTransition?.animate}
-      exit={pageTransition?.exit}
-      transition={{ 
-        duration: 0.3, 
-        ease: "easeInOut" 
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-};
-
-const AnimatedRoutes = () => {
-  const location = useLocation();
-  
-  return (
-    <AnimatePresence mode="wait">
-      <RouterRoutes location={location} key={location?.pathname}>
-        <Route 
-          path="/homepage-technical-portfolio-showcase" 
-          element={
-            <PageWrapper>
-              <HomepageTechnicalPortfolioShowcase />
-            </PageWrapper>
-          } 
-        />
-        <Route 
-          path="/project-deep-dive-raspberry-pi-nas-case-study" 
-          element={
-            <PageWrapper>
-              <ProjectDeepDive />
-            </PageWrapper>
-          } 
-        />
-        <Route 
-          path="/technical-knowledge-hub" 
-          element={
-            <PageWrapper>
-              <TechnicalKnowledgeHub />
-            </PageWrapper>
-          } 
-        />
-        <Route 
-          path="/interactive-skills-matrix" 
-          element={
-            <PageWrapper>
-              <InteractiveSkillsMatrix />
-            </PageWrapper>
-          } 
-        />
-        <Route 
-          path="/secret-admin-project-editor" 
-          element={
-            <PageWrapper>
-              <SecretAdminProjectEditor />
-            </PageWrapper>
-          } 
-        />
-        <Route 
-          path="/admin-project-management-dashboard" 
-          element={
-            <PageWrapper>
-              <AdminProjectManagementDashboard />
-            </PageWrapper>
-          } 
-        />
-        <Route 
-          path="/" 
-          element={
-            <PageWrapper>
-              <HomepageTechnicalPortfolioShowcase />
-            </PageWrapper>
-          } 
-        />
-        <Route 
-          path="*" 
-          element={
-            <PageWrapper>
-              <NotFound />
-            </PageWrapper>
-          } 
-        />
-      </RouterRoutes>
-    </AnimatePresence>
-  );
-};
+import HomePage from './pages/HomePage';
+import NovaRobotPage from './pages/NovaRobotPage';
+import NasCaseStudyPage from './pages/NasCaseStudyPage';
+import NotFound from './pages/NotFound';
 
 function Routes() {
+  const basename = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-      <ErrorBoundary>
-        <ScrollToTop />
-        <AnimatedRoutes />
-      </ErrorBoundary>
+    <BrowserRouter basename={basename}>
+      <ScrollToTop />
+      <RouterRoutes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/projects/nova-sm3" element={<NovaRobotPage />} />
+        <Route path="/projects/raspberry-pi-nas" element={<NasCaseStudyPage />} />
+
+        {/* Preserve old URLs gracefully */}
+        <Route
+          path="/homepage-technical-portfolio-showcase"
+          element={<Navigate to="/" replace />}
+        />
+        <Route
+          path="/project-deep-dive-raspberry-pi-nas-case-study"
+          element={<Navigate to="/projects/raspberry-pi-nas" replace />}
+        />
+        <Route
+          path="/interactive-skills-matrix"
+          element={<Navigate to="/" replace />}
+        />
+        <Route
+          path="/technical-knowledge-hub"
+          element={<Navigate to="/" replace />}
+        />
+
+        <Route path="*" element={<NotFound />} />
+      </RouterRoutes>
     </BrowserRouter>
   );
 }
