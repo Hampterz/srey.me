@@ -1,24 +1,19 @@
 # srey.me
 
-Personal engineering portfolio for **Sreyas Rosh** (`Hampterz`) — robotics, local LLM RAG pipelines, computer vision, Linux infrastructure, and 3D assets.
+Personal engineering portfolio for **Sreyas Rosh** (`Hampterz`).
 
-## Featured Work
-- **Nova SM3 Quadruped** (`My-Nova-Robot-Project`) — 12-servo robot dog build log & calibration notes
-- **RAG Essay Forge** (`RAG-essay-forge`) — local 8-agent academic writing & distillation pipeline
-- **Shuto No Hesi** (`shuto-no-hesi`) — retro multiplayer traffic-weaving arcade racer
-- **FacialRecognition v3** (`FacialRecognition-v3`) — multi-model real-time face detection & smart attendance
-- **Raspberry Pi NAS Server** — RAID 1 Linux storage build case study
-- **Nebula App Store** (`nebula-app-store`) — Umbrel community app store repository
-- **3D Assets Library** (`3d-assets`) — 11 automotive `.glb` models with live Three.js viewport
-- **srey.me** (`srey.me`) — this portfolio site
+## Case Studies
+- **Nova SM3 Quadruped** (`My-Nova-Robot-Project`) — completed 12-servo robot dog build, calibration software, and power/bus schematics
+- **RAG Essay Forge** (`RAG-essay-forge`) — local 8-agent writing & distillation pipeline (FastAPI SSE, ChromaDB, LM Studio)
+- **FacialRecognition v3** (`FacialRecognition-v3`) — multi-model computer vision & smart attendance system
+- **Raspberry Pi NAS Server** — RAID 1 Linux storage build, SMB3 tuning, and security hardening
+- **Nebula App Store** (`nebula-app-store`) — Umbrel Community App Store registry
 
-## Local Development
+## Development & Deploy
 
 ```bash
 npm install --legacy-peer-deps
 npm run start
 ```
 
-## Production Build & Deploy
-
-Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds into `build/` and deploys automatically to GitHub Pages.
+Pushes to `main` build and deploy automatically to GitHub Pages via `.github/workflows/deploy.yml`.

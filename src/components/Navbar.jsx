@@ -5,10 +5,9 @@ import { PROFILE } from '../data/portfolio';
 
 const NAV_ITEMS = [
   { label: 'Work', hash: '#work' },
-  { label: '3D Garage', hash: '#garage' },
   { label: 'Notes', hash: '#notes' },
   { label: 'Stack', hash: '#stack' },
-  { label: 'Contact', hash: '#contact' },
+  { label: 'Connect', hash: '#contact' },
 ];
 
 export default function Navbar() {
@@ -51,7 +50,6 @@ export default function Navbar() {
       style={{ backgroundColor: 'var(--nav-bg)' }}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
-        {/* Wordmark */}
         <Link
           to="/"
           className="font-display font-bold tracking-tight text-base text-[var(--fg)] flex items-center gap-1.5 shrink-0"
@@ -66,7 +64,6 @@ export default function Navbar() {
           <span className="text-[var(--fg-muted)] font-medium">me</span>
         </Link>
 
-        {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-7" aria-label="Primary">
           {NAV_ITEMS.map((item) => (
             <button
@@ -80,7 +77,6 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Controls */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -113,7 +109,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="md:hidden border-t border-[var(--border)] bg-[var(--bg)] px-5 py-4 flex flex-col gap-3">
           {NAV_ITEMS.map((item) => (

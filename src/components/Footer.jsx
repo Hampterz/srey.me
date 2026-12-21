@@ -15,6 +15,12 @@ export default function Footer() {
           <Link to="/projects/nova-sm3" className="hover:text-[var(--fg)] transition-colors">
             Nova SM3
           </Link>
+          <Link to="/projects/rag-essay-forge" className="hover:text-[var(--fg)] transition-colors">
+            RAG Forge
+          </Link>
+          <Link to="/projects/facial-recognition-v3" className="hover:text-[var(--fg)] transition-colors">
+            Vision v3
+          </Link>
           <Link to="/projects/raspberry-pi-nas" className="hover:text-[var(--fg)] transition-colors">
             Pi NAS
           </Link>
