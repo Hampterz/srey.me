@@ -61,10 +61,11 @@ export default function CarGarage() {
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.45;
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x18181b);
     sceneRef.current = scene;
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
@@ -82,24 +83,28 @@ export default function CarGarage() {
     controls.target.set(0, 0.5, 0);
     controlsRef.current = controls;
 
-    // Crisp studio lighting
-    const hemi = new THREE.HemisphereLight(0xf5f5f5, 0x222222, 1.35);
+    // Bright studio lighting so dark & metallic car paint pops cleanly
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x4b5563, 2.2);
     scene.add(hemi);
 
-    const key = new THREE.DirectionalLight(0xffffff, 2.1);
-    key.position.set(6, 9, 5);
+    const key = new THREE.DirectionalLight(0xffffff, 3.0);
+    key.position.set(6, 9, 6);
     scene.add(key);
 
-    const rim = new THREE.DirectionalLight(0xff7740, 0.9);
-    rim.position.set(-6, 4, -5);
+    const frontFill = new THREE.DirectionalLight(0xf1f5f9, 1.8);
+    frontFill.position.set(-2, 3, 8);
+    scene.add(frontFill);
+
+    const rim = new THREE.DirectionalLight(0xff7740, 1.4);
+    rim.position.set(-6, 5, -5);
     scene.add(rim);
 
-    const fill = new THREE.DirectionalLight(0xcbd5e1, 0.7);
-    fill.position.set(-4, 2, 6);
-    scene.add(fill);
+    const sideFill = new THREE.DirectionalLight(0xdbeafe, 1.3);
+    sideFill.position.set(7, 2, -3);
+    scene.add(sideFill);
 
     // Architectural studio floor grid
-    const grid = new THREE.GridHelper(16, 24, 0x3f3f3c, 0x222220);
+    const grid = new THREE.GridHelper(16, 24, 0x52525b, 0x2a2a2f);
     grid.position.y = 0;
     scene.add(grid);
 

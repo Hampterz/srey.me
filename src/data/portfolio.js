@@ -6,7 +6,7 @@ export const PROFILE = {
   github: 'https://github.com/Hampterz',
   linkedin: 'https://www.linkedin.com/in/sreyas-rosh-58750a239',
   heroImage: 'https://raw.githubusercontent.com/Hampterz/My-Nova-Robot-Project/main/images/IMG_8158.jpg',
-  heroImageCaption: 'FIG. 01 — NOVA SM3 QUADRUPED · 12× DS3218 SERVOS · TEENSY 4.0',
+  heroImageCaption: 'FIG. 01 — NOVA SM3 · 12× SERVOS · TEENSY 4.0',
 };
 
 export const CATEGORIES = [
