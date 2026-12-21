@@ -110,7 +110,7 @@ const AnimatedRoutes = () => {
 
 function Routes() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ErrorBoundary>
         <ScrollToTop />
         <AnimatedRoutes />
